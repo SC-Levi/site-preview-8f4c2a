@@ -1,386 +1,74 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#006f69">
-<title>Protected Research Preview</title>
-<style id="gate-style">
-:root {
-  --ink:#152d3d; --teal:#006f69; --body:#3f5360; --muted:#586c77; --line:#dce5e4;
-  --ui:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-  --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
-}
-*{box-sizing:border-box}
-body{margin:0;min-height:100dvh;display:grid;place-items:center;font:15px/1.55 var(--ui);color:var(--ink);
-  background:radial-gradient(ellipse 55% 50% at 15% 12%,#d8f1ed80,transparent),
-             radial-gradient(ellipse 55% 50% at 88% 16%,#e1ebf385,transparent),
-             linear-gradient(180deg,#f8fbfb,#eef3f3);-webkit-font-smoothing:antialiased;padding:20px}
-.card{width:min(430px,100%);background:#fff;border:1px solid var(--line);border-radius:20px;
-  padding:34px 32px 30px;box-shadow:0 20px 50px rgba(21,45,61,.08),0 2px 6px rgba(21,45,61,.04)}
-.badge{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:650;letter-spacing:.06em;
-  text-transform:uppercase;color:var(--teal);background:#e8f5f2;padding:5px 11px;border-radius:99px}
-.badge svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2}
-h1{font-size:24px;letter-spacing:-.03em;margin:16px 0 8px;line-height:1.2}
-p.sub{margin:0 0 22px;color:var(--muted);font-size:14px}
-label.field{display:block;font-size:12.5px;font-weight:600;color:var(--body);margin-bottom:7px}
-.input-wrap{position:relative;display:flex;align-items:center}
-input[type=password],input[type=text]{width:100%;height:46px;padding:0 44px 0 14px;border:1.5px solid #cbd8d8;
-  border-radius:12px;font:500 15px var(--mono);color:var(--ink);background:#fbfdfd;transition:border-color .15s,box-shadow .15s}
-input[type=password]:focus,input[type=text]:focus{outline:none;border-color:var(--teal);background:#fff;box-shadow:0 0 0 3.5px rgba(0,111,105,.13)}
-.peek{position:absolute;right:8px;width:32px;height:32px;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:8px;display:grid;place-items:center}
-.peek:hover{background:#eef4f4;color:var(--ink)}
-.peek svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8}
-.remember{display:flex;align-items:center;gap:8px;margin:14px 0 20px;font-size:13px;color:var(--muted);cursor:pointer;user-select:none}
-.remember input{accent-color:var(--teal);width:15px;height:15px;margin:0}
-button.unlock{width:100%;height:46px;border:0;border-radius:12px;background:var(--teal);color:#fff;
-  font:600 15px var(--ui);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;
-  transition:background .15s,transform .15s,opacity .15s}
-button.unlock:hover:not(:disabled){background:#005a55;transform:translateY(-1px)}
-button.unlock:disabled{opacity:.68;cursor:wait}
-.status{min-height:20px;margin-top:13px;font-size:13px;font-weight:550;text-align:center;color:#aa4125}
-.status.ok{color:var(--teal)}
-.prog{height:4px;background:#edf3f2;border-radius:4px;overflow:hidden;margin-top:10px;display:none}
-.prog.show{display:block}
-.prog i{display:block;height:100%;width:0%;background:var(--teal);transition:width .2s}
-.foot{margin-top:20px;padding-top:15px;border-top:1px solid #eef2f2;display:flex;justify-content:space-between;
-  font-size:11.5px;color:#748893}
-</style>
-</head>
-<body>
-<main class="card" aria-labelledby="gate-title">
-  <div class="badge"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>AES-256-GCM Encrypted</div>
-  <h1 id="gate-title">Protected Project Preview</h1>
-  <p class="sub">Enter the access passcode to decrypt and view the interactive project webpage and videos locally in your browser.</p>
-  <form id="gate-form" autocomplete="off">
-    <label class="field" for="pass">Access Passcode</label>
-    <div class="input-wrap">
-      <input id="pass" type="password" placeholder="Enter passcode" required autofocus spellcheck="false" autocapitalize="off" autocorrect="off">
-      <button type="button" class="peek" id="peek" aria-label="Show passcode"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
-    </div>
-    <label class="remember"><input type="checkbox" id="rem" checked> Keep unlocked in this browser tab</label>
-    <button type="submit" class="unlock" id="btn">Unlock Project Webpage</button>
-    <div class="prog" id="prog"><i id="bar"></i></div>
-    <div class="status" id="msg" role="status" aria-live="polite"></div>
-  </form>
-  <div class="foot"><span>Client-side WebCrypto</span><span>Zero-plaintext vault</span></div>
-</main>
+<html lang="en"><head><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; style-src 'unsafe-inline' blob:; script-src 'unsafe-inline' blob:; frame-src 'self' blob:; media-src blob:; img-src blob: data:; base-uri 'none'; form-action 'none'">
+<title>Private preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100dvh;background:#f4f6f5;color:#152d3d;font:16px/1.55 system-ui,sans-serif}
+main{width:min(410px,91vw);padding:38px 32px 22px;background:white;border:1px solid #dde6e5;border-radius:20px;box-shadow:0 10px 55px #152d3d0a}
+h1{font-size:30px;letter-spacing:-.03em;margin:12px 0 26px}
+small{font:600 12px monospace;letter-spacing:.16em;color:#006f69}
+input,button{width:100%;font:inherit;border-radius:10px;padding:12px;margin:8px 0;border:1px solid #bcccca}
+button{cursor:pointer;background:#006f69;color:white;font-weight:600}button:disabled{opacity:.65}output{display:block;min-height:40px;font-size:.87em;color:#4c6386}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:none;background:white}label{font-size:14px}
+</style></head><body>
+<main><small>RESTRICTED ACCESS</small><h1>Private preview</h1><form><label for="pass">Passcode · 访问口令</label><input id="pass" type="password" autocomplete="off" required autofocus><button>Unlock · 解锁</button><output aria-live="polite"></output></form></main>
 <script>
-(() => {
-  'use strict';
-  const SALT = Uint8Array.from(atob('8jLTKW7/CEh/qVEmhYTB/w=='), c => c.charCodeAt(0));
-  const ITER = 250000;
-  const SKEY = 'vault_aes256_session_v1';
-  const passEl = document.getElementById('pass');
-  const remEl = document.getElementById('rem');
-  const btnEl = document.getElementById('btn');
-  const msgEl = document.getElementById('msg');
-  const progEl = document.getElementById('prog');
-  const barEl = document.getElementById('bar');
-  const peekEl = document.getElementById('peek');
-
-  peekEl.onclick = () => {
-    const show = passEl.type === 'password';
-    passEl.type = show ? 'text' : 'password';
-    peekEl.setAttribute('aria-label', show ? 'Hide passcode' : 'Show passcode');
-  };
-
-  function setProgress(pct, text, ok = true) {
-    progEl.classList.add('show');
-    barEl.style.width = pct + '%';
-    msgEl.className = 'status' + (ok ? ' ok' : '');
-    msgEl.textContent = text;
-  }
-
-  async function deriveKey(password) {
-    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
-    return crypto.subtle.deriveKey(
-      { name: 'PBKDF2', salt: SALT, iterations: ITER, hash: 'SHA-256' },
-      base,
-      { name: 'AES-GCM', length: 256 },
-      true,
-      ['decrypt']
-    );
-  }
-
-  async function importSessionKey(b64) {
-    const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
-    return crypto.subtle.importKey('raw', raw, { name: 'AES-GCM' }, true, ['decrypt']);
-  }
-
-  async function exportSessionKey(key) {
-    const raw = new Uint8Array(await crypto.subtle.exportKey('raw', key));
-    let s = '';
-    for (let i = 0; i < raw.length; i++) s += String.fromCharCode(raw[i]);
-    return btoa(s);
-  }
-
-  async function fetchAndDecrypt(key, binName) {
-    const res = await fetch('vault/' + binName, { cache: 'force-cache' });
-    if (!res.ok) throw new Error('HTTP ' + res.status + ' loading ' + binName);
-    const buf = new Uint8Array(await res.arrayBuffer());
-    const iv = buf.slice(0, 12);
-    const ct = buf.slice(12);
-    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct);
-    return new Uint8Array(plain);
-  }
-
-  function unpackCore(bytes) {
-    const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-    const hLen = dv.getUint32(0, true);
-    const header = JSON.parse(new TextDecoder().decode(bytes.subarray(4, 4 + hLen)));
-    const dataStart = 4 + hLen;
-    const urls = {};
-    for (const f of header.files) {
-      const slice = bytes.subarray(dataStart + f.offset, dataStart + f.offset + f.length);
-      urls[f.id] = URL.createObjectURL(new Blob([slice], { type: f.mime }));
-    }
-    return { header, urls };
-  }
-
-  async function mountSite(key) {
-    setProgress(25, 'Verifying passcode & decrypting page layout…');
-    const coreBytes = await fetchAndDecrypt(key, 'b00.bin');
-    const { header, urls } = unpackCore(coreBytes);
-
-    setProgress(65, 'Decrypting hero 50 fps physics replay…');
-    const heroInfo = header.blobs.find(b => b.hero);
-    const blobUrls = new Map();
-    const inflight = new Map();
-
-    async function ensureBlob(binName) {
-      if (blobUrls.has(binName)) return blobUrls.get(binName);
-      if (inflight.has(binName)) return inflight.get(binName);
-      const info = header.blobs.find(b => b.bin === binName);
-      const p = fetchAndDecrypt(key, binName).then(bytes => {
-        const u = URL.createObjectURL(new Blob([bytes], { type: info.mime }));
-        blobUrls.set(binName, u);
-        inflight.delete(binName);
-        return u;
-      });
-      inflight.set(binName, p);
-      return p;
-    }
-
-    if (heroInfo) await ensureBlob(heroInfo.bin);
-    setProgress(95, 'Mounting interactive player…');
-
-    // Replace head style & title, mount body
-    document.title = header.title;
-    if (urls.icon) {
-      let link = document.querySelector('link[rel="icon"]');
-      if (!link) { link = document.createElement('link'); link.rel = 'icon'; document.head.appendChild(link); }
-      link.type = 'image/svg+xml';
-      link.href = urls.icon;
-    }
-    const st = document.createElement('style');
-    st.textContent = header.styleCss + `
-      .lock-pill{border:1px solid #d0dedf;background:#f6faf9;color:#006f69;border-radius:99px;padding:6px 12px;
-        font-size:12px;font-weight:650;display:inline-flex;align-items:center;gap:5px;margin-left:6px}
-      .lock-pill:hover{background:#e8f5f2;border-color:#006f69}
-      .lock-pill svg{width:13px;height:13px}
-      .vid-loading{position:absolute;inset:auto 12px 12px auto;background:rgba(21,45,61,.82);color:#fff;
-        font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:99px;pointer-events:none;z-index:4}
-    `;
-    document.head.appendChild(st);
-    const gateStyle = document.getElementById('gate-style');
-    if (gateStyle) gateStyle.remove();
-
-    document.body.innerHTML = header.bodyHtml;
-
-    // Bind core inline URLs (figures & video posters)
-    for (const [id, u] of Object.entries(urls)) {
-      if (id === 'icon') continue;
-      document.querySelectorAll('[data-core-' + id + ']').forEach(el => {
-        const attr = el.getAttribute('data-core-' + id);
-        el.setAttribute(attr, u);
-        el.removeAttribute('data-core-' + id);
-      });
-    }
-
-    // Attach Hero video src immediately
-    document.querySelectorAll('video[data-vault-video]').forEach(v => {
-      const bin = v.getAttribute('data-vault-video');
-      if (blobUrls.has(bin)) {
-        v.src = blobUrls.get(bin);
-        v.removeAttribute('data-vault-video');
-      }
-    });
-
-    // Add Lock button to top nav
-    const nav = document.querySelector('header nav');
-    if (nav) {
-      const lockBtn = document.createElement('button');
-      lockBtn.type = 'button';
-      lockBtn.className = 'lock-pill';
-      lockBtn.innerHTML = '<svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Lock';
-      lockBtn.onclick = () => { sessionStorage.removeItem(SKEY); location.reload(); };
-      nav.appendChild(lockBtn);
-    }
-
-    // Intercept clicks on not-yet-decrypted videos so on-demand interaction is seamless
-    async function hydrateVideo(v) {
-      const bin = v.getAttribute('data-vault-video');
-      if (!bin) return;
-      const scr = v.closest('.screen');
-      let badge;
-      if (scr && !scr.querySelector('.vid-loading')) {
-        badge = document.createElement('div');
-        badge.className = 'vid-loading';
-        badge.textContent = 'Decrypting replay…';
-        scr.appendChild(badge);
-      }
-      try {
-        const u = await ensureBlob(bin);
-        if (v.getAttribute('data-vault-video') === bin) {
-          v.removeAttribute('data-vault-video');
-          v.src = u;
-          v.load();
-          await new Promise(r => {
-            if (v.readyState >= 1) return r();
-            v.addEventListener('loadedmetadata', r, { once: true });
-            setTimeout(r, 1500);
-          });
-        }
-      } finally {
-        if (badge) badge.remove();
+'use strict';
+const $=s=>document.querySelector(s), enc=new TextEncoder(), dec=new TextDecoder();
+const output=$('output'), btn=$('button'), pass=$('#pass'), salt=Uint8Array.from(atob('g9w5Rj6VPhScVw7oRxJoyBD74ie5xEg+'),c=>c.charCodeAt(0));
+const created=new Set();
+let frame,session=0;
+function lock(){
+  ++session;
+  if(frame)frame.remove();
+  frame=null;
+  created.forEach(u=>URL.revokeObjectURL(u));created.clear();
+  $('main').hidden=false;pass.value='';btn.disabled=false;output.textContent='';pass.focus();
+}
+addEventListener('message',e=>{if(frame && e.source===frame.contentWindow && e.data==='lock')lock()});
+addEventListener('pagehide',lock);
+async function read(key,file){
+  const r=await fetch('vault/'+file,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!r.ok)throw new Error('request');
+  const bytes=new Uint8Array(await r.arrayBuffer());
+  return crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12),additionalData:enc.encode(file)},key,bytes.slice(12));
+}
+$('form').onsubmit=async e=>{
+  e.preventDefault();
+  if(btn.disabled)return;
+  btn.disabled=true;output.textContent='Verifying… · 验证中';
+  const id=++session;
+  let verified=false;
+  try{
+    const secret=enc.encode(pass.value);pass.value='';
+    const k=await crypto.subtle.importKey('raw',secret,'PBKDF2',false,['deriveKey']);secret.fill(0);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:600000},k,{name:'AES-GCM',length:256},false,['decrypt']);
+    const list=JSON.parse(dec.decode(await read(key,'45eeba98cb1b7fe3cc7efba3339dc319f0ae.bin')));
+    verified=true;
+    const files=list.files.slice(),count=files.length,urls=new Map();
+    let done=0,page;
+    async function load(){
+      while(files.length && id===session){
+        const [path,file,mime,size]=files.shift();
+        const bytes=await read(key,file);
+        if(id!==session)return;
+        if(bytes.byteLength!==size)throw new Error('size');
+        if(path===list.start)page=dec.decode(bytes);
+        const url=URL.createObjectURL(new Blob([bytes],{type:mime}));created.add(url);urls.set(path,url);
+        output.textContent='Opening · 解密中  '+(++done)+' / '+count;
       }
     }
-
-    document.querySelectorAll('.player').forEach(root => {
-      const v = root.querySelector('video');
-      root.addEventListener('click', async e => {
-        if (!v || !v.hasAttribute('data-vault-video')) return;
-        const target = e.target.closest('button, video, input');
-        if (!target) return;
-        e.stopImmediatePropagation();
-        e.preventDefault();
-        await hydrateVideo(v);
-        target.click();
-      }, true);
-    });
-
-    document.querySelectorAll('.pair .modes').forEach(modes => {
-      modes.addEventListener('click', async e => {
-        const btn = e.target.closest('button');
-        const pair = modes.closest('.pair');
-        if (!btn || !pair) return;
-        const pending = Array.from(pair.querySelectorAll('video[data-vault-video]'));
-        if (!pending.length) return;
-        e.stopImmediatePropagation();
-        e.preventDefault();
-        await Promise.all(pending.map(hydrateVideo));
-        btn.click();
-      }, true);
-    });
-
-    // Intercept clicks on encrypted documents (PDF, CSV, Montage PNG) - Safari popup-safe
-    document.querySelectorAll('a[data-vault-doc]').forEach(a => {
-      a.addEventListener('click', async e => {
-        const bin = a.getAttribute('data-vault-doc');
-        if (!bin) return;
-        e.preventDefault();
-        const isDownload = a.hasAttribute('download');
-        const popup = !isDownload ? window.open('about:blank', '_blank') : null;
-        a.style.opacity = '0.7';
-        const info = header.blobs.find(b => b.bin === bin);
-        try {
-          const u = await ensureBlob(bin);
-          a.removeAttribute('data-vault-doc');
-          a.href = u;
-          if (isDownload) {
-            a.setAttribute('download', info.downloadName || 'download');
-            a.click();
-          } else {
-            a.target = '_blank';
-            a.rel = 'noopener';
-            if (popup) popup.location.href = u;
-            else location.href = u;
-          }
-        } catch (err) {
-          if (popup) popup.close();
-        } finally {
-          a.style.opacity = '';
-        }
-      });
-    });
-
-    // Execute original site.js
-    new Function(header.siteJs)();
-    const heroVideo = document.querySelector('#film-1 video');
-    if (heroVideo && heroVideo.autoplay && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      heroVideo.muted = true;
-      heroVideo.play().catch(() => {});
-    }
-
-    // Background-decrypt remaining videos and docs progressively (concurrency = 3)
-    // Prioritize PDF (b13.bin) first so native synchronous tab open is ready immediately, then videos
-    const ordered = ['b13.bin', ...header.blobs.map(b => b.bin).filter(b => b !== 'b13.bin')];
-    const queue = ordered.filter(bin => !blobUrls.has(bin));
-    let idx = 0;
-    async function worker() {
-      while (idx < queue.length) {
-        const bin = queue[idx++];
-        try {
-          const u = await ensureBlob(bin);
-          document.querySelectorAll('video[data-vault-video="' + bin + '"]').forEach(v => {
-            v.removeAttribute('data-vault-video');
-            v.src = u;
-            if (v.preload !== 'none' || !v.closest('[hidden]')) v.load();
-          });
-          document.querySelectorAll('a[data-vault-doc="' + bin + '"]').forEach(a => {
-            const info = header.blobs.find(b => b.bin === bin);
-            a.removeAttribute('data-vault-doc');
-            a.href = u;
-            if (a.hasAttribute('download')) a.setAttribute('download', info.downloadName || 'download');
-            else { a.target = '_blank'; a.rel = 'noopener'; }
-          });
-        } catch (err) {
-          console.error('Background decrypt failed for', bin, err);
-        }
-      }
-    }
-    Promise.all([worker(), worker(), worker()]);
+    await Promise.all(Array.from({length:5},load));
+    if(id!==session)return;
+    for(const [path,url] of urls)page=page.replaceAll('="'+path+'"','="'+url+'"');
+    const init='<scr'+'ipt>window.sealedPreview=true<'+'/scr'+'ipt>';
+    frame=document.createElement('iframe');
+    frame.setAttribute('title','Preview');frame.allow='fullscreen; clipboard-write';
+    frame.srcdoc=page.replace('<head>','<head>'+init);
+    document.body.append(frame);$('main').hidden=true;
+  }catch(err){
+    if(id!==session)return;
+    lock();
+    output.textContent=!verified && err.name==='OperationError'?'Incorrect passcode · 口令错误':'Unable to open. Retry over HTTPS. · 加载失败，请重试';
   }
-
-  document.getElementById('gate-form').onsubmit = async e => {
-    e.preventDefault();
-    const pwd = passEl.value.trim();
-    if (!pwd) return;
-    btnEl.disabled = true;
-    setProgress(10, 'Deriving AES-256 key…');
-    try {
-      const key = await deriveKey(pwd);
-      await mountSite(key);
-      if (remEl.checked) {
-        try { sessionStorage.setItem(SKEY, await exportSessionKey(key)); } catch {}
-      } else {
-        sessionStorage.removeItem(SKEY);
-      }
-    } catch (err) {
-      progEl.classList.remove('show');
-      barEl.style.width = '0%';
-      msgEl.className = 'status';
-      msgEl.textContent = 'Incorrect passcode. Decryption failed.';
-      btnEl.disabled = false;
-      passEl.select();
-    }
-  };
-
-  // Auto-restore unlocked tab session if present
-  const saved = sessionStorage.getItem(SKEY);
-  if (saved) {
-    btnEl.disabled = true;
-    importSessionKey(saved).then(mountSite).catch(() => {
-      sessionStorage.removeItem(SKEY);
-      btnEl.disabled = false;
-      progEl.classList.remove('show');
-      msgEl.textContent = '';
-    });
-  }
-})();
-</script>
-</body>
-</html>
+};
+</script></body></html>
